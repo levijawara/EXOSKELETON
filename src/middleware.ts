@@ -5,6 +5,11 @@ import {
   resolveRole,
   toAuthUser,
 } from "@/lib/auth/supabase";
+import {
+  isDmcaProtectedPath,
+  isDmcaPublicPath,
+  isOperatorUnlocked,
+} from "@/lib/dmca/operator";
 import { getProductProfile } from "@/lib/flags/product";
 
 function addSecurityHeaders(res: NextResponse) {
@@ -29,6 +34,21 @@ export async function middleware(req: NextRequest) {
 
   const profile = getProductProfile();
   const pathname = req.nextUrl.pathname;
+
+  // DMCA personal tool: token gate (utility operator cookie).
+  if (isDmcaProtectedPath(pathname) || isDmcaPublicPath(pathname)) {
+    if (isDmcaProtectedPath(pathname) && !isOperatorUnlocked(req)) {
+      if (pathname.startsWith("/api/dmca")) {
+        return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+      }
+      const url = req.nextUrl.clone();
+      url.pathname = "/tools/dmca";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+  }
+
   const isAppRoute =
     pathname === "/dashboard" ||
     pathname.startsWith("/dashboard/") ||

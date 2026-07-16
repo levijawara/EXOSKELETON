@@ -70,6 +70,20 @@ export default function Home() {
             </a>
           ) : null}
 
+          {!profile.authEnabled ? (
+            <a
+              className="rounded-xl border border-zinc-200 bg-white p-4 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900"
+              href="/tools/dmca"
+            >
+              <div className="font-medium text-zinc-950 dark:text-zinc-50">
+                DMCA operator
+              </div>
+              <div className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Detect leaks, draft notices, human-confirm send
+              </div>
+            </a>
+          ) : null}
+
           <a
             className="rounded-xl border border-zinc-200 bg-white p-4 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900"
             href="/legal/privacy"

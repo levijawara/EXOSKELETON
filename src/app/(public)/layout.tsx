@@ -22,6 +22,14 @@ export default function PublicLayout({
             EXOSKELETON
           </Link>
           <nav className="flex items-center gap-4 text-sm">
+            {!profile.authEnabled ? (
+              <Link
+                href="/tools/dmca"
+                className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"
+              >
+                DMCA
+              </Link>
+            ) : null}
             <Link
               href="/legal/privacy"
               className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"

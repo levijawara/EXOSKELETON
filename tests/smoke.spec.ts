@@ -46,6 +46,18 @@ test.describe("utility mode", () => {
     await page.goto("/dashboard");
     await expect(page).toHaveURL(/\/$/);
   });
+
+  test("dmca unlock page renders without operator cookie", async ({ page }) => {
+    await page.goto("/tools/dmca");
+    await expect(page.getByRole("heading", { name: "DMCA operator" })).toBeVisible();
+    await expect(page.getByText("Unlock DMCA tool")).toBeVisible();
+  });
+
+  test("dmca protected route redirects to unlock", async ({ page }) => {
+    await page.goto("/tools/dmca/creator");
+    await expect(page).toHaveURL(/\/tools\/dmca/);
+    await expect(page.getByText("Unlock DMCA tool")).toBeVisible();
+  });
 });
 
 test.describe("integration (optional)", () => {
